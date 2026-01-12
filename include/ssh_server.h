@@ -75,15 +75,8 @@ typedef struct {
     const char *debug_level; ///< Debug verbosity level for libssh (optional, can be NULL)
     const char *username;    ///< Expected username for authentication
     const char *host_key;    ///< SSH host private key in PEM format (required)
-
-#if CONFIG_EXAMPLE_ALLOW_PASSWORD_AUTH
     const char *password; ///< Expected password for password authentication
-#endif
-
-#if CONFIG_EXAMPLE_ALLOW_PUBLICKEY_AUTH
     const char *allowed_pubkeys; ///< Authorized public keys in OpenSSH authorized_keys format
-#endif
-
     ssh_shell_func_t shell_func; ///< Callback function to handle shell sessions
     void *shell_func_ctx;        ///< User context data passed to shell function
     uint32_t shell_task_size;    ///< Stack size in bytes for shell task (recommended: 8192)
